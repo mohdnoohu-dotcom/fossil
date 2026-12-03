@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paleontology Explorer | Journey Through Deep Time</title>
+<style>
+:root{
+  --ink:#182b2b;--muted:#5d706b;--paper:#f6f2e8;--card:#fffdf7;
+  --green:#28594d;--green2:#477b68;--gold:#d59b45;--rust:#a95638;
+  --line:#ded8c9;--shadow:0 14px 38px rgba(29,48,41,.10)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+header{background:linear-gradient(120deg,#173d37,#28594d 62%,#49745c);color:#fff;padding:22px max(5vw,24px) 70px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff25;border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff09}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1160px;margin:auto;position:relative;z-index:1}
+.brand{font-weight:800;letter-spacing:.08em;font-size:.9rem}.brand span{color:#f0c77f}
+nav a{color:#eaf1e9;text-decoration:none;margin-left:22px;font-size:.9rem}
+nav a:hover{text-decoration:underline}
+.hero{max-width:1160px;margin:66px auto 0;position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;color:#e7c17c;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(2.8rem,7vw,5.8rem);line-height:.98;max-width:760px;margin:16px 0}
+.hero p{max-width:610px;color:#e1ebe3;font-size:1.12rem}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff55;border-radius:99px;padding:8px 14px;margin-top:14px;font-size:.82rem;color:#fff}
+main{max-width:1160px;margin:-28px auto 70px;padding:0 22px;position:relative}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px);margin-bottom:25px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.kicker{color:var(--rust);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+h2{font:700 clamp(1.7rem,3vw,2.45rem)/1.1 Georgia,serif;margin:7px 0;color:#203b34}
+h3{margin:0 0 8px;font-size:1.08rem}
+.sub{color:var(--muted);margin:0;max-width:660px}
+button{font:inherit;cursor:pointer}
+.timeline-wrap{overflow-x:auto;padding:12px 2px 4px}
+.timeline{display:flex;min-width:700px;align-items:center;position:relative;padding:18px 0 10px}
+.timeline:before{content:"";height:5px;background:linear-gradient(90deg,#8b6042,#d7a75e,#658a6a,#4b777c);position:absolute;left:3%;right:3%;top:30px;border-radius:10px}
+.era{background:none;border:0;position:relative;z-index:1;flex:1;text-align:center;color:var(--muted);padding:0 8px}
+.dot{width:26px;height:26px;background:#fff;border:5px solid #b47a4a;border-radius:50%;display:block;margin:0 auto 14px;transition:.2s}
+.era:nth-child(2) .dot{border-color:#d0a34d}.era:nth-child(3) .dot{border-color:#75916b}.era:nth-child(4) .dot{border-color:#4e7c80}.era:nth-child(5) .dot{border-color:#477b68}
+.era strong{display:block;font-size:.9rem;color:var(--ink)}.era small{font-size:.72rem}
+.era.active .dot{transform:scale(1.28);background:var(--gold);box-shadow:0 0 0 6px #d59b4525}
+.era.active strong{color:var(--rust)}
+.era-info{margin-top:18px;background:#f2eee2;border-radius:14px;padding:20px;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}
+.era-info p{margin:5px 0 0;color:var(--muted)}
+.era-date{font:700 1.25rem Georgia,serif;color:var(--rust);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+.fossil-stage{min-height:320px;border-radius:16px;background:linear-gradient(#dce8df 0 24%,#c9b18b 24% 45%,#ad8c68 45% 68%,#806b57 68%);position:relative;overflow:hidden;padding:20px;color:#fff}
+.fossil-stage:before,.fossil-stage:after{content:"";position:absolute;left:-5%;width:110%;height:25px;border-radius:50%;background:#ffffff18;transform:rotate(-3deg)}
+.fossil-stage:before{top:42%}.fossil-stage:after{top:69%}
+.stage-label{position:relative;z-index:1;background:#203b34d9;display:inline-block;padding:6px 10px;border-radius:7px;font-size:.75rem}
+.dig-grid{position:absolute;inset:65px 20px 20px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:10px;z-index:2}
+.dig{border:1px dashed #fff9;background:#ffffff12;border-radius:12px;color:#fff;font-size:1.9rem;transition:.2s}
+.dig:hover{background:#ffffff35;transform:translateY(-3px)}
+.dig.found{background:#fff9e8;color:#354b3e;border:2px solid var(--gold);font-size:1.65rem}
+.dig-note{position:absolute;bottom:12px;left:20px;font-size:.75rem;color:#fff;z-index:3;text-shadow:0 1px 3px #333}
+.finding{background:#f4f0e6;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.finding .specimen{font-size:4rem;line-height:1.2;margin:8px 0}
+.finding p{color:var(--muted);margin:6px 0}
+.progress{height:8px;background:#e1dccf;border-radius:9px;overflow:hidden;margin:14px 0 8px}.progress span{display:block;height:100%;width:0;background:var(--green2);transition:.3s}
+.action{background:var(--green);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;align-self:flex-start}
+.action:hover{background:#193f36}
+.reset{background:transparent;color:var(--green);border:1px solid #9bb0a4;border-radius:10px;padding:10px 14px;margin-left:8px}
+.fossil-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.fossil-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.fossil-card .icon{font-size:2.5rem}.fossil-card p{font-size:.9rem;color:var(--muted);margin:5px 0 0}
+.quiz{background:#203f38;color:#fff;border-radius:18px;padding:clamp(22px,4vw,34px)}
+.quiz h2{color:#fff}.quiz .sub{color:#d7e4dc}
+.question{font-weight:700;font-size:1.1rem;margin:22px 0 14px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:#ffffff12;border:1px solid #ffffff55;color:#fff;border-radius:11px;text-align:left;padding:13px 15px}
+.answer:hover,.answer.selected{background:#ffffff27;border-color:#e9c17b}
+.feedback{min-height:28px;margin:14px 0 0;color:#f1ce8b;font-weight:650}
+footer{text-align:center;padding:25px;color:#718079;font-size:.82rem}
+@media(max-width:760px){nav div:last-child{display:none}.hero{margin-top:45px}.grid{grid-template-columns:1fr}.fossil-cards{grid-template-columns:1fr}.era-info{grid-template-columns:1fr}.era-date{white-space:normal}.answers{grid-template-columns:1fr}.fossil-stage{min-height:300px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><div class="brand">FIELD<span>NOTES</span> / EARTH SCIENCE</div><div><a href="#timeline">Deep Time</a><a href="#excavate">Excavate</a><a href="#quiz">Knowledge Check</a></div></nav>
+  <div class="hero">
+    <div class="eyebrow">An interactive introduction</div>
+    <h1>Discover the story<br>of ancient life.</h1>
+    <p>Travel through geological time, uncover clues preserved in rock, and explore how paleontologists reconstruct life on Earth millions of years ago.</p>
+    <div class="pill">✦ Explore · Discover · Learn</div>
+  </div>
+</header>
+<main>
+  <section class="panel" id="timeline">
+    <div class="section-head"><div><div class="kicker">01 / Geological time</div><h2>Life through the ages</h2><p class="sub">Select an era to see how life and environments changed across deep time. Dates are approximate.</p></div></div>
+    <div class="timeline-wrap"><div class="timeline" role="group" aria-label="Geological time periods">
+      <button class="era active" data-era="precambrian"><span class="dot"></span><strong>Precambrian</strong><small>4.6 bya – 539 mya</small></button>
+      <button class="era" data-era="paleozoic"><span class="dot"></span><strong>Paleozoic</strong><small>539 – 252 mya</small></button>
+      <button class="era" data-era="mesozoic"><span class="dot"></span><strong>Mesozoic</strong><small>252 – 66 mya</small></button>
+      <button class="era" data-era="cenozoic"><span class="dot"></span><strong>Cenozoic</strong><small>66 mya – today</small></button>
+    </div></div>
+    <div class="era-info" aria-live="polite"><div><h3 id="era-title">Precambrian: the beginnings</h3><p id="era-desc">Earth formed, oceans developed, and the earliest simple life appeared. Much of this story is recorded in ancient rocks and microscopic fossils.</p></div><div class="era-date" id="era-date">4.6 billion–539 million years ago</div></div>
+  </section>
+
+  <section class="panel" id="excavate">
+    <div class="section-head"><div><div class="kicker">02 / Field activity</div><h2>Try a virtual fossil dig</h2><p class="sub">Click the excavation squares to uncover specimens. Each find reveals a clue about ancient organisms and their environments.</p></div></div>
+    <div class="grid">
+      <div class="fossil-stage"><span class="stage-label">EXCAVATION SITE · ROCK LAYERS</span><div class="dig-grid" id="dig-grid"></div><div class="dig-note">Tap a square to carefully excavate a fossil.</div></div>
+      <div class="finding" aria-live="polite"><div class="kicker">Your latest discovery</div><div class="specimen" id="specimen">🪨</div><h3 id="find-title">A field of possibilities</h3><p id="find-desc">Paleontologists study fossils—preserved remains, traces, or impressions of past life. Start digging to reveal your first specimen.</p><div class="progress"><span id="progress-bar"></span></div><small id="progress-text">0 of 8 specimens uncovered</small><div style="margin-top:18px"><button class="action" id="reveal-btn">Reveal a fossil</button><button class="reset" id="reset-btn">Reset dig</button></div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><div><div class="kicker">03 / What can fossils tell us?</div><h2>More than bones</h2><p class="sub">Fossils preserve different kinds of evidence. Together, they help scientists interpret ancient ecosystems.</p></div></div>
+    <div class="fossil-cards">
+      <article class="fossil-card"><div class="icon">🦴</div><h3>Body fossils</h3><p>Bones, teeth, shells, leaves and other preserved parts of organisms.</p></article>
+      <article class="fossil-card"><div class="icon">🐾</div><h3>Trace fossils</h3><p>Footprints, burrows, trails and other evidence of an organism's activity.</p></article>
+      <article class="fossil-card"><div class="icon">🍃</div><h3>Impressions &amp; casts</h3><p>Prints or replicas left when an organism is buried and sediment hardens.</p></article>
+    </div>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <div class="kicker" style="color:#e9c17b">04 / Knowledge check</div><h2>Think like a paleontologist</h2><p class="sub">Test your understanding with one quick question.</p>
+    <div class="question" id="question">Which of the following is a trace fossil?</div>
+    <div class="answers" id="answers">
+      <button class="answer" data-correct="false">A dinosaur tooth</button>
+      <button class="answer" data-correct="true">A set of fossil footprints</button>
+      <button class="answer" data-correct="false">A fossil shell</button>
+      <button class="answer" data-correct="false">A petrified tree trunk</button>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+  </section>
+</main>
+<footer>PALEONTOLOGY EXPLORER · An educational interactive experience · Geological dates are approximate.</footer>
+<script>
+const eras = {
+ precambrian:{title:"Precambrian: the beginnings",desc:"Earth formed, oceans developed, and the earliest simple life appeared. Much of this story is recorded in ancient rocks and microscopic fossils.",date:"4.6 billion–539 million years ago"},
+ paleozoic:{title:"Paleozoic: life diversifies",desc:"Marine life flourished and diversified. Plants and animals colonised land, fish became abundant, and the first amphibians and reptiles evolved.",date:"539–252 million years ago"},
+ mesozoic:{title:"Mesozoic: the age of reptiles",desc:"Dinosaurs dominated many land ecosystems. Marine reptiles swam in the oceans, pterosaurs flew, and the first birds and flowering plants appeared.",date:"252–66 million years ago"},
+ cenozoic:{title:"Cenozoic: the age of mammals",desc:"Mammals and birds diversified in changing environments. Grasslands expanded, modern ecosystems developed, and humans appeared very recently in geological time.",date:"66 million years ago–today"}
+};
+document.querySelectorAll(".era").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".era").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+ const d=eras[btn.dataset.era];document.getElementById("era-title").textContent=d.title;document.getElementById("era-desc").textContent=d.desc;document.getElementById("era-date").textContent=d.date;
+}));
+const fossils=[
+ {icon:"🦴",name:"Fossilised bone",desc:"A fragment of a vertebrate skeleton. Bone structure can help researchers investigate an animal's anatomy, growth and relationships."},
+ {icon:"🐚",name:"Ancient shell",desc:"Shell fossils are common in sedimentary rocks and can reveal information about ancient marine environments."},
+ {icon:"🐾",name:"Footprint trail",desc:"A trace fossil records movement. Trackways can provide clues about gait, behaviour and the surface an animal walked across."},
+ {icon:"🍃",name:"Leaf impression",desc:"A leaf impression can preserve shape and vein patterns, helping scientists reconstruct ancient vegetation and climate."},
+ {icon:"🦷",name:"Fossil tooth",desc:"Tooth shape and wear can offer clues about diet. Teeth are often well preserved because enamel is durable."},
+ {icon:"🪸",name:"Coral fossil",desc:"Fossilised corals can indicate that an area once had warm, shallow marine conditions suitable for reef growth."},
+ {icon:"🪲",name:"Insect fossil",desc:"Insects may be preserved in amber or sediment, offering detailed evidence of ancient biodiversity."},
+ {icon:"🪵",name:"Petrified wood",desc:"Minerals can replace or fill the structure of buried wood, preserving details of the original plant tissue."}
+];
+let found=new Set();
+const grid=document.getElementById("dig-grid");
+function buildDig(){
+ grid.innerHTML="";found.clear();fossils.forEach((f,i)=>{const b=document.createElement("button");b.className="dig";b.textContent="＋";b.setAttribute("aria-label","Excavate square "+(i+1));b.addEventListener("click",()=>discover(i,b));grid.appendChild(b)});
+ updateProgress();document.getElementById("specimen").textContent="🪨";document.getElementById("find-title").textContent="A field of possibilities";document.getElementById("find-desc").textContent="Paleontologists study fossils—preserved remains, traces, or impressions of past life. Start digging to reveal your first specimen.";
+}
+function discover(i,button){
+ if(found.has(i))return;found.add(i);const f=fossils[i];button.classList.add("found");button.textContent=f.icon;button.disabled=true;
+ document.getElementById("specimen").textContent=f.icon;document.getElementById("find-title").textContent=f.name;document.getElementById("find-desc").textContent=f.desc;updateProgress();
+}
+function updateProgress(){document.getElementById("progress-bar").style.width=(found.size/8*100)+"%";document.getElementById("progress-text").textContent=found.size+" of 8 specimens uncovered";}
+document.getElementById("reveal-btn").addEventListener("click",()=>{const remaining=[...grid.children].findIndex((b,i)=>!found.has(i));if(remaining>=0)grid.children[remaining].click();else{document.getElementById("find-title").textContent="Excavation complete!";document.getElementById("find-desc").textContent="You uncovered every specimen. In real fieldwork, fossils are carefully mapped, documented and collected with their geological context."}});
+document.getElementById("reset-btn").addEventListener("click",buildDig);
+document.querySelectorAll(".answer").forEach(btn=>btn.addEventListener("click",()=>{
+ const feedback=document.getElementById("feedback");
+ document.querySelectorAll(".answer").forEach(b=>{b.classList.remove("selected");b.disabled=true});
+ btn.classList.add("selected");
+ feedback.textContent=btn.dataset.correct==="true"?"Correct! Footprints record an organism's activity, so they are trace fossils.":"Not quite. A trace fossil records activity. Footprints are a classic example—try the question again after reviewing the fossil types.";
+ if(btn.dataset.correct!=="true"){setTimeout(()=>{document.querySelectorAll(".answer").forEach(b=>{b.disabled=false;b.classList.remove("selected")});feedback.textContent="Give it another try.";},1800)}
+}));
+buildDig();
+</script>
+</body>
+</html>
